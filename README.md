@@ -107,7 +107,7 @@ docs/ui/                UI screenshots
 Requirements: Rust 1.85+ (tested with 1.101) and the [models](https://huggingface.co/TelegramMessenger/TinyASR):
 
 ```powershell
-git clone https://github.com/<you>/tinyvoice && cd tinyvoice
+git clone https://github.com/MohammadSalehBadavar/tinyvoice && cd tinyvoice
 powershell -ExecutionPolicy Bypass -File scripts\fetch-models.ps1   # -> models\fa.tzf, models\silero_vad.onnx
 cd app
 cargo build --release                                                # -> app\target\release\tinyvoice.exe + tinyvoice-agent.exe
