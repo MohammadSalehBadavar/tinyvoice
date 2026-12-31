@@ -1,0 +1,39 @@
+[package]
+name = "tinyvoice"
+version = "0.1.0"
+edition = "2021"
+description = "Floating microphone button: record speech and type Persian text with Telegram TinyASR"
+
+[[bin]]
+name = "tinyvoice"
+path = "src/main.rs"
+
+[[bin]]
+name = "tinyvoice-agent"
+path = "src/agent.rs"
+
+[features]
+# development only: feed a WAV file instead of the microphone (TINYVOICE_FAKE_WAV)
+dev-fake = []
+
+[dependencies]
+tinyasr = { path = "../tinyasr" }
+tiny-skia = "0.11"
+windows-sys = { version = "0.60", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Media_Audio",
+    "Win32_System_Com",
+    "Win32_System_DataExchange",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
